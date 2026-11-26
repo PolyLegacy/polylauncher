@@ -2,6 +2,8 @@
 
 worst launcher EVER to exist
 
+PolyLauncher - An unofficial launcher for Polytoria designed to launch old clients.
+
 ## License
 
 Copyright (C) 2026 Ferum
