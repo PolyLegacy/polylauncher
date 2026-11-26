@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' file: https://fonts.googleapis.com; font-src 'self' file: data: https://fonts.gstatic.com; img-src 'self' file: data: blob:; connect-src 'self' file: data: blob:; media-src 'self' file: data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="css/fontello.css">
+<script src="themeLoader.js"></script>
+
+<title>Preparing game</title>
+</head>
+<body>
+<div class="topbar convert">
+  <div class="rightsidetopbar no-drag">
+    <!-- <button class="windowbtn settings"><i class="icon-cog"></i></button>
+    <button class="windowbtn minimize"><i class="icon-minus"></i></button>
+    <button class="windowbtn close"><i class="icon-cancel"></i></button> -->
+  </div>
+</div>
+
+  <div class="Convertion-Panel">
+    <img id="clientLaunchIcon" src="content/img/BT-Conversion.png" alt="Bloxtopia">
+    <div class="Convertion-Panel-Bottom">
+      <p aria-live="polite"><span id="conversionStatus">Preparing conversion</span> <span id="conversionSpinner" aria-hidden="true"></span></p>
+        <button data-tooltip="Cancel" class="actionBtn secondary cancelBtn"><span class="cancelLabel">Cancel</span></button>
+      <p id="launchDetail" class="launch-detail" hidden></p>
+      <span class="conversion-percent"></span>
+      <div class="progress-bar-background" role="progressbar" aria-label="Current conversion stage" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar-fill BT" id="progressBar" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+</body>
+
+<script src="conversion-renderer.js"></script>
+</html>

@@ -1,0 +1,19 @@
+
+.icon-play:before { content: '\e800'; } /* '' */
+.icon-users:before { content: '\e801'; } /* '' */
+.icon-database:before { content: '\e802'; } /* '' */
+.icon-cog:before { content: '\e803'; } /* '' */
+.icon-hammer:before { content: '\e804'; } /* '' */
+.icon-avatar-new:before { content: '\e805'; } /* '' */
+.icon-avatar:before { content: '\e806'; } /* '' */
+.icon-down-open:before { content: '\e807'; } /* '' */
+.icon-cancel:before { content: '\e808'; } /* '' */
+.icon-minus:before { content: '\e809'; } /* '' */
+.icon-logout:before { content: '\e80a'; } /* '' */
+.icon-t-shirt:before { content: '\e80b'; } /* '' */
+.icon-graduation-cap-1:before { content: '\e80c'; } /* '' */
+.icon-squares:before { content: '\e810'; } /* '' */
+.icon-loop:before { content: '\e811'; } /* '' */
+.icon-cancel-1:before { content: '\e812'; } /* '' */
+.icon-minus-1:before { content: '\e813'; } /* '' */
+.icon-graduation-cap:before { content: '\f19d'; } /* '' */

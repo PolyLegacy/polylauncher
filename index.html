@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-xPWlIhq/SHGy3N0WUBNH34ZT1QkdhNs0GmLnrBNnlBU='; style-src 'self' 'unsafe-inline' file: https://fonts.googleapis.com; font-src 'self' file: data: https://fonts.gstatic.com; img-src 'self' file: data: blob:; connect-src 'self' file: data: blob:; media-src 'self' file: data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="css/fontello.css">
+<script src="js/load-guard.js"></script>
+<script src="themeLoader.js"></script>
+<!-- three.js is served from vendor/three (copied from node_modules by scripts/vendor-three.js), not a CDN.
+     The Content-Security-Policy above allows this exact import map by its
+     sha256 hash. If you edit it, the DevTools console error shows the new
+     'sha256-...' value to paste into the CSP's script-src. -->
+<script type="importmap">{
+  "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+  }
+}</script>
+<script src="js/catalog-fs.js"></script>
+<script type="module" src="Render.js"></script>
+<title>PolyLauncher - Home</title>
+</head>
+<body>
+<div class="topbar">
+  <div class="lefttopbar no-drag">
+    <select id="client" class="clientSelect"></select>
+  </div>
+  <div class="rightsidetopbar no-drag">
+    <button class="windowbtn settings"><i class="icon-cog"></i></button>
+    <button class="windowbtn minimize"><i class="icon-minus"></i></button>
+    <button class="windowbtn close"><i class="icon-cancel"></i></button>
+  </div>
+</div>
+
+<!-- <div class="WarningFrame orange">
+  <p>
+    <i>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6 icon-hero">
+        <path fill-rule="evenodd" d="M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 2-.29 4.5-2.599 4.5H4.645c-2.309 0-3.752-2.5-2.598-4.5L9.4 3.003ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd" />
+      </svg>
+    </i>
+    Avatar customization alongside multiplayer is still in progress.
+  </p>
+</div> -->
+
+<div class="content-center">
+<div class="MainMenu">
+  <div class="left-panel">
+      <img src="content/img/Logo/FullLogo.svg" alt="logo" width="346px">
+
+      <div class="inputFields">
+        <div class="inputField username">
+          <input type="text" id="username" name="username" placeholder=" ">
+          <label for="username">Username</label>
+      </div>
+
+      <div class="mapContainer">
+        <button data-tooltip="Edit your place" class="actionBtn editBtn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6 icon-hero">
+            <path fill-rule="evenodd" d="M12 6.75a5.25 5.25 0 0 1 6.775-5.025.75.75 0 0 1 .313 1.248l-3.32 3.319c.063.475.276.934.641 1.299.365.365.824.578 1.3.64l3.318-3.319a.75.75 0 0 1 1.248.313 5.25 5.25 0 0 1-5.472 6.756c-1.018-.086-1.87.1-2.309.634L7.344 21.3A3.298 3.298 0 1 1 2.7 16.657l8.684-7.151c.533-.44.72-1.291.634-2.309A5.342 5.342 0 0 1 12 6.75ZM4.117 19.125a.75.75 0 0 1 .75-.75h.008a.75.75 0 0 1 .75.75v.008a.75.75 0 0 1-.75.75h-.008a.75.75 0 0 1-.75-.75v-.008Z" clip-rule="evenodd" />
+            <path d="m10.076 8.64-2.201-2.2V4.874a.75.75 0 0 0-.364-.643l-3.75-2.25a.75.75 0 0 0-.916.113l-.75.75a.75.75 0 0 0-.113.916l2.25 3.75a.75.75 0 0 0 .643.364h1.564l2.062 2.062 1.575-1.297Z" />
+            <path fill-rule="evenodd" d="m12.556 17.329 4.183 4.182a3.375 3.375 0 0 0 4.773-4.773l-3.306-3.305a6.803 6.803 0 0 1-1.53.043c-.394-.034-.682-.006-.867.042a.589.589 0 0 0-.167.063l-3.086 3.748Zm3.414-1.36a.75.75 0 0 1 1.06 0l1.875 1.876a.75.75 0 1 1-1.06 1.06L15.97 17.03a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+          </svg>
+            Creator
+          </button>
+        <div class="inputField map mapSelect">
+          <select id="map" class="mapSelect"></select>
+          <label for="defaultCreatorSelect">Place</label>
+        </div>
+      </div>
+
+        <div class="IpPortRow">
+
+          <div class="inputField ip">
+            <input type="text" id="ip" name="ip" placeholder=" ">
+            <label for="ip">IP</label>
+          </div>
+
+          <div class="inputField port">
+            <input type="text" id="port" name="port" placeholder=" ">
+            <label for="port">Port</label>
+          </div>
+        </div>
+        <div class="buttonsRow homePlayButtons">
+        <button data-tooltip="Host a game." class="actionBtn playBtn green" data-mode="host">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6 icon-hero">
+            <path d="M4.08 5.227A3 3 0 0 1 6.979 3H17.02a3 3 0 0 1 2.9 2.227l2.113 7.926A5.228 5.228 0 0 0 18.75 12H5.25a5.228 5.228 0 0 0-3.284 1.153L4.08 5.227Z" />
+            <path fill-rule="evenodd" d="M5.25 13.5a3.75 3.75 0 1 0 0 7.5h13.5a3.75 3.75 0 1 0 0-7.5H5.25Zm10.5 4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm3.75-.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" clip-rule="evenodd" />
+          </svg>
+          Host
+        </button>
+        <button data-tooltip="Join your friend." class="actionBtn playBtn green" data-mode="join">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6 icon-hero">
+            <path d="M4.5 6.375a4.125 4.125 0 1 1 8.25 0 4.125 4.125 0 0 1-8.25 0ZM14.25 8.625a3.375 3.375 0 1 1 6.75 0 3.375 3.375 0 0 1-6.75 0ZM1.5 19.125a7.125 7.125 0 0 1 14.25 0v.003l-.001.119a.75.75 0 0 1-.363.63 13.067 13.067 0 0 1-6.761 1.873c-2.472 0-4.786-.684-6.76-1.873a.75.75 0 0 1-.364-.63l-.001-.122ZM17.25 19.128l-.001.144a2.25 2.25 0 0 1-.233.96 10.088 10.088 0 0 0 5.06-1.01.75.75 0 0 0 .42-.643 4.875 4.875 0 0 0-6.957-4.611 8.586 8.586 0 0 1 1.71 5.157v.003Z" />
+          </svg>
+          Join
+        </button>
+        <button data-tooltip="Play the game alone." class="actionBtn playBtn green solo" data-mode="solo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6 icon-hero">
+            <path fill-rule="evenodd" d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z" clip-rule="evenodd" />
+          </svg>
+          Play Solo
+        </button>
+        </div>
+      </div>
+  </div>
+  <div class="right-panel">
+    <div class="Viewport AvatarViewport">
+      <img src="content/img/Characters/avatar.png" alt="AvatarTemplate" class="AvatarPreviewTemplate" id="avatarPreviewImg" width="200px" height="auto">
+        <button data-tooltip="Change appearance of your character." class="actionBtn orange avatarBtn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-hero size-6">
+            <path fill-rule="evenodd" d="M9 4.5a.75.75 0 0 1 .721.544l.813 2.846a3.75 3.75 0 0 0 2.576 2.576l2.846.813a.75.75 0 0 1 0 1.442l-2.846.813a3.75 3.75 0 0 0-2.576 2.576l-.813 2.846a.75.75 0 0 1-1.442 0l-.813-2.846a3.75 3.75 0 0 0-2.576-2.576l-2.846-.813a.75.75 0 0 1 0-1.442l2.846-.813A3.75 3.75 0 0 0 7.466 7.89l.813-2.846A.75.75 0 0 1 9 4.5ZM18 1.5a.75.75 0 0 1 .728.568l.258 1.036c.236.94.97 1.674 1.91 1.91l1.036.258a.75.75 0 0 1 0 1.456l-1.036.258c-.94.236-1.674.97-1.91 1.91l-.258 1.036a.75.75 0 0 1-1.456 0l-.258-1.036a2.625 2.625 0 0 0-1.91-1.91l-1.036-.258a.75.75 0 0 1 0-1.456l1.036-.258a2.625 2.625 0 0 0 1.91-1.91l.258-1.036A.75.75 0 0 1 18 1.5ZM16.5 15a.75.75 0 0 1 .712.513l.394 1.183c.15.447.5.799.948.948l1.183.395a.75.75 0 0 1 0 1.422l-1.183.395c-.447.15-.799.5-.948.948l-.395 1.183a.75.75 0 0 1-1.422 0l-.395-1.183a1.5 1.5 0 0 0-.948-.948l-1.183-.395a.75.75 0 0 1 0-1.422l1.183-.395c.447-.15.799-.5.948-.948l.395-1.183A.75.75 0 0 1 16.5 15Z" clip-rule="evenodd" />
+          </svg>
+          Customize
+        </button>
+    </div>
+  </div>
+</div>
+</div>
+</body>
+
+<script src="js/index-page.js"></script>
+<script src="js/data-folder-gate.js"></script>
+</html>

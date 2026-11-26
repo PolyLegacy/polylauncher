@@ -1,0 +1,12 @@
+:root {
+  --bg: #F4F8FB;
+  --surface: #EEF2F5;
+  --bg-image: none;
+  --text-strong: #515151;
+  --text: #515151;
+  --text-muted: #505050;
+  --border: #D0D4D7;
+  --border-strong: #EAEEF1;
+
+  --card-gradient: radial-gradient(circle at top, #D6D6D6 0%, #F7F7F9 100%);
+}

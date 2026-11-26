@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' file: https://fonts.googleapis.com; font-src 'self' file: data: https://fonts.gstatic.com; img-src 'self' file: data: blob:; connect-src 'self' file: data: blob:; media-src 'self' file: data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<title>PolyLauncher - Settings</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+  rel="stylesheet">
+
+<link rel="stylesheet" href="css/fontello.css">
+<script src="themeLoader.js"></script>
+<style>
+  .inputField { position: relative; }
+  .inputField .folderBrowseBtn {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0.65;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .inputField .folderBrowseBtn:hover { opacity: 1; }
+  .inputField input[type="text"] { padding-right: 34px; }
+  .ThemeItem { cursor: pointer; }
+  .themeHint { margin: 6px 2px; font-size: 12px; opacity: 0.6; }
+  .inputField.invalid input[type="text"] {
+    outline: 1px solid #e5484d;
+  }
+</style>
+</head>
+
+<body>
+<div class="topbar">
+  <div class="lefttopbar">
+    <a class="itemBtn returnBtn no-drag" href="index.html">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+        class="size-6 icon-hero">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+      </svg>
+      Home
+    </a>
+  </div>
+  <div class="rightsidetopbar no-drag">
+    <button class="windowbtn settings"><i class="icon-cog"></i></button>
+    <button class="windowbtn minimize"><i class="icon-minus"></i></button>
+    <button class="windowbtn close"><i class="icon-cancel"></i></button>
+  </div>
+</div>
+
+<div class="WarningFrame orange" id="dataPathWarning" style="display:none;">
+  <p>
+    <i>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6 icon-hero">
+        <path fill-rule="evenodd"
+          d="M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 2-.29 4.5-2.599 4.5H4.645c-2.309 0-3.752-2.5-2.598-4.5L9.4 3.003ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"
+          clip-rule="evenodd" />
+      </svg>
+    </i>
+    <span id="dataPathWarningText"></span>
+    <button type="button" id="fixDataPathBtn" style="margin-left:8px;">Choose folder</button>
+  </p>
+</div>
+
+<div class="content-center">
+  <div class="MainMenu">
+    <div class="left-panel" style="gap: 10px;">
+      <div class="separator">
+        <span>Appearance</span>
+      </div>
+
+      <div class="ThemesContainer" id="themesContainer">
+      </div>
+
+      <div class="separator">
+        <span>Launcher</span>
+      </div>
+
+      <div class="inputField filepath">
+        <input type="text" id="filePathInput" placeholder=" ">
+        <label for="filePathInput">File Path</label>
+        <button type="button" class="folderBrowseBtn" id="browseFilePath" data-tooltip="Browse..." aria-label="Browse...">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-5 icon-hero">
+            <path d="M19.5 21a3 3 0 0 0 3-3v-4.5a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3V18a3 3 0 0 0 3 3h15ZM1.5 10.146V6a3 3 0 0 1 3-3h5.379a2.25 2.25 0 0 1 1.59.659l2.122 2.121c.14.141.331.22.53.22H19.5a3 3 0 0 1 3 3v1.146A4.483 4.483 0 0 0 19.5 9h-15a4.483 4.483 0 0 0-3 1.146Z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Populated from the Creators/ folder, filtered by a whitelist in main.js
+           (Polytoria Creator / Constructor, Superium Creator / Constructor). -->
+      <div class="inputField defaultCreator">
+        <select id="defaultCreatorSelect" class="modeSelect"></select>
+        <label for="defaultCreatorSelect">Creator</label>
+      </div>
+
+      <div class="inputField sortItems">
+        <select id="sortItemsSelect" class="modeSelect">
+          <option value="name-asc">A-Z</option>
+          <option value="file-size">File Size (largest first)</option>
+          <option value="recently-equipped">Recently equipped</option>
+          <option value="glb-first">.GLB items first</option>
+          <option value="obj-first">.OBJ items first</option>
+        </select>
+        <label for="sortItemsSelect">Sort Items</label>
+      </div>
+
+      <div class="inputField showItemFormat">
+        <select id="showItemFormatSelect" class="modeSelect">
+          <option value="all">Show all labels</option>
+          <option value="obj">Show only .OBJ label</option>
+          <option value="glb">Show only .GLB label</option>
+          <option value="none">Hide all labels</option>
+        </select>
+        <label for="showItemFormatSelect">Show Item Format</label>
+      </div>
+
+      <label class="checkbox" data-tooltip="Enables ambient occlusion for more smoother lighting. This may reduce performance on some computers.">
+        <input type="checkbox" id="enableAmbientOcclusionInput">
+        <span class="checkmark"></span>
+        Enable Ambient Occlusion
+      </label>
+
+      <label class="checkbox" data-tooltip="Renders your headshot when you launch the game. Turn off to skip it.">
+        <input type="checkbox" id="enableHeadshotRenderInput">
+        <span class="checkmark"></span>
+        Enable headshot render
+      </label>
+
+      <label class="checkbox" data-tooltip="Automatically update avatar thumbnail when leaving the avatar page">
+        <input type="checkbox" id="autoGenerateAvatarOnLeave">
+        <span class="checkmark"></span>
+        Update Avatar Thumbnail
+      </label>
+
+      <label class="checkbox" data-tooltip="Wear up to 10 hats. Some clients only show the first 3.">
+        <input type="checkbox" id="extendAccessoryLimitInput">
+        <span class="checkmark"></span>
+        Extend accessory limit
+      </label>
+
+      <!-- <button class="actionBtn blue checkUpdatesBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6 icon-hero">
+          <path fill-rule="evenodd"
+            d="M4.755 10.059a7.5 7.5 0 0 1 12.548-3.364l1.903 1.903h-3.183a.75.75 0 1 0 0 1.5h4.992a.75.75 0 0 0 .75-.75V4.356a.75.75 0 0 0-1.5 0v3.18l-1.9-1.9A9 9 0 0 0 3.306 9.67a.75.75 0 1 0 1.45.388Zm15.408 3.352a.75.75 0 0 0-.919.53 7.5 7.5 0 0 1-12.548 3.364l-1.902-1.903h3.183a.75.75 0 0 0 0-1.5H2.984a.75.75 0 0 0-.75.75v4.992a.75.75 0 0 0 1.5 0v-3.18l1.9 1.9a9 9 0 0 0 15.059-4.035.75.75 0 0 0-.53-.918Z"
+            clip-rule="evenodd" />
+        </svg>
+        Check for Updates</button> -->
+
+      <button class="actionBtn red uninstallBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6 icon-hero">
+          <path fill-rule="evenodd"
+            d="M16.5 4.478v.227a48.816 48.816 0 0 1 3.878.512.75.75 0 1 1-.256 1.478l-.209-.035-1.005 13.07a3 3 0 0 1-2.991 2.77H8.084a3 3 0 0 1-2.991-2.77L4.087 6.66l-.209.035a.75.75 0 0 1-.256-1.478A48.567 48.567 0 0 1 7.5 4.705v-.227c0-1.564 1.213-2.9 2.816-2.951a52.662 52.662 0 0 1 3.369 0c1.603.051 2.815 1.387 2.815 2.951Zm-6.136-1.452a51.196 51.196 0 0 1 3.273 0C14.39 3.05 15 3.684 15 4.478v.113a49.488 49.488 0 0 0-6 0v-.113c0-.794.609-1.428 1.364-1.452Zm-.355 5.945a.75.75 0 1 0-1.5.058l.347 9a.75.75 0 1 0 1.499-.058l-.346-9Zm5.48.058a.75.75 0 1 0-1.498-.058l-.347 9a.75.75 0 0 0 1.5.058l.345-9Z"
+            clip-rule="evenodd" />
+        </svg>
+        Uninstall</button>
+
+    </div>
+    <div class="right-panel" style="margin-top: 24px; gap: 10px; flex-direction: column;">
+      <div class="Viewport AvatarViewport AvatarViewportSettings">
+        <h3 class="AvatarH3">Character Model</h3>
+
+      <!-- Old hardcoded body-type buttons -- replaced by the #char-model
+            select below, which is populated dynamically from the
+            Characters/ folder. Left in the DOM (hidden) rather than
+            deleted in case the button-based picker ever comes back. -->
+      <div class="CharacterSelect" id="characterSelect" style="display:none">
+
+      <!-- <div class="ItemViewport AvatarViewport" data-character="avatar">
+        <img src="content/img/Characters/Blocky.png" alt="CharacterSelect">
+      </div>
+
+      <div class="ItemViewport AvatarViewport" data-character="1st-hum">
+        <img src="content/img/Characters/1st-hum.png" alt="CharacterSelect">
+      </div>
+
+      <div class="ItemViewport AvatarViewport" data-character="2nd-hum">
+        <img src="content/img/Characters/2nd-hum.png" alt="CharacterSelect">
+      </div> -->
+      </div>
+        <img src="content/img/Characters/Blocky.png" alt="Avatar" class="AvatarPreviewTemplate" id="avatarPreviewTemplate" width="200px"height="auto">
+      </div>
+
+      <div class="separator">
+        <span>Character Model</span>
+      </div>
+
+      <select id="char-model" class="CharacterModel"></select>
+
+      <div class="separator">
+        <span>Resources</span>
+      </div>
+
+      <button class="actionBtn green"
+        data-href="https://drive.google.com/drive/u/0/folders/1hqSa4c9TxNfRkHxuAkzrdrDLRxQvaKRQ">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6 icon-hero">
+          <path
+            d="M3.375 3C2.339 3 1.5 3.84 1.5 4.875v.75c0 1.036.84 1.875 1.875 1.875h17.25c1.035 0 1.875-.84 1.875-1.875v-.75C22.5 3.839 21.66 3 20.625 3H3.375Z" />
+          <path fill-rule="evenodd"
+            d="m3.087 9 .54 9.176A3 3 0 0 0 6.62 21h10.757a3 3 0 0 0 2.995-2.824L20.913 9H3.087Zm6.163 3.75A.75.75 0 0 1 10 12h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1-.75-.75Z"
+            clip-rule="evenodd" />
+        </svg>
+        Assets</button>
+
+      <button class="actionBtn orange" data-href="credits.html">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6 icon-hero">
+          <path
+            d="M4.5 6.375a4.125 4.125 0 1 1 8.25 0 4.125 4.125 0 0 1-8.25 0ZM14.25 8.625a3.375 3.375 0 1 1 6.75 0 3.375 3.375 0 0 1-6.75 0ZM1.5 19.125a7.125 7.125 0 0 1 14.25 0v.003l-.001.119a.75.75 0 0 1-.363.63 13.067 13.067 0 0 1-6.761 1.873c-2.472 0-4.786-.684-6.76-1.873a.75.75 0 0 1-.364-.63l-.001-.122ZM17.25 19.128l-.001.144a2.25 2.25 0 0 1-.233.96 10.088 10.088 0 0 0 5.06-1.01.75.75 0 0 0 .42-.643 4.875 4.875 0 0 0-6.957-4.611 8.586 8.586 0 0 1 1.71 5.157v.003Z" />
+        </svg>
+        Credits</button>
+
+
+      <div class="separator">
+        <span>About</span>
+      </div>
+
+      <div class="aboutBox">
+        <p>PolyLauncher</p>
+        <p>An unofficial Polytoria launcher made for launching and managing clients from different periods of
+          Polytoria's history.</p>
+        <p>Version 1.0.0</p>
+        <p>Made by Ferum.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+<script src="js/settings-page.js"></script>
+
+</html>

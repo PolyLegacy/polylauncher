@@ -1,0 +1,87 @@
+{
+  "name": "poly-launcher",
+  "version": "1.0.0",
+  "description": "PolyLauncher",
+  "author": "Ferum",
+  "license": "GPL-3.0-or-later",
+  "main": "main.js",
+  "scripts": {
+    "vendor": "node scripts/vendor-three.js",
+    "prestart": "node scripts/vendor-three.js",
+    "start": "electron .",
+    "prebuild": "node scripts/vendor-three.js",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.polylegacy.launcher",
+    "productName": "PolyLauncher",
+    "files": [
+      "**/*",
+      "!Clients/**",
+      "!Maps/**",
+      "!Creators/**",
+      "!Themes/**",
+      "!BuiltinThemes/**",
+      "!PlayerData/**",
+      "!Characters/**",
+      "!oldthemes/**",
+      "!unused/**",
+      "!dist/**",
+      "!**/*.blend",
+      "!**/*.blend1",
+      "!**/Logs/**",
+      "!node_modules/three/**",
+      "!scripts/**"
+    ],
+    "extraResources": [
+      {
+        "from": "BuiltinThemes",
+        "to": "BuiltinThemes"
+      },
+      {
+        "from": "Characters",
+        "to": "Characters",
+        "filter": [
+          "**/*",
+          "!ARCHIVE/**",
+          "!**/* - Copy/**",
+          "!**/*.blend",
+          "!**/*.blend1"
+        ]
+      }
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "PolyLegacy",
+        "repo": "polylauncher"
+      }
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableCookieEncryption": true
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "installerIcon": "icon-install.ico",
+      "uninstallerIcon": "icon-uninstall.ico"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.3.2",
+    "electron-builder": "^26.15.3"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.9",
+    "three": "0.160.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PolyLegacy/polylauncher.git"
+  }
+}
