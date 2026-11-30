@@ -442,7 +442,11 @@ function ensureThemeDir() {
 // folder the user explicitly chose via Settings > File Path -- never
 // against getDataRoot()'s fallback.
 // --------------------
-const CATALOG_SUBFOLDERS = ['Faces', 'Hats', 'Pants', 'Shirts', 'TShirt'];
+const CATALOG_SUBFOLDERS = ['Faces', 'Hats', 'Heads', 'Pants', 'Shirts', 'Tools', 'TShirt'];
+
+// 3D categories also get format folders (Hats/glb, Hats/gltf, Hats/obj, ...) so users know where
+// to drop models. Items placed directly in Hats/, Heads/ or Tools/ still work too.
+const CATALOG_MODEL_FOLDERS = { Hats: ['glb', 'gltf', 'obj'], Heads: ['glb', 'gltf', 'obj'], Tools: ['glb', 'gltf', 'obj'] };
 
 // Keep in sync with the fallback in avatar.html (loadPlayerData) and the
 // slot list in outfit-store.js (WEARABLE_SLOTS).
@@ -475,7 +479,9 @@ function ensureLauncherFolders(root) {
     playerDataDir,
     path.join(playerDataDir, 'Avatars'),
     catalogDir,
-    ...CATALOG_SUBFOLDERS.map(f => path.join(catalogDir, f))
+    ...CATALOG_SUBFOLDERS.map(f => path.join(catalogDir, f)),
+    ...Object.entries(CATALOG_MODEL_FOLDERS).flatMap(([category, formats]) =>
+      formats.map(format => path.join(catalogDir, category, format)))
   ];
 
   for (const dir of dirs) {
@@ -1217,6 +1223,15 @@ app.whenReady().then(() => {
   session.defaultSession.setPermissionCheckHandler(() => false);
 
   ensureThemeDir();
+
+  // Top up the folder structure (incl. Hats/Heads/Tools glb|gltf|obj) on every
+  // launch, not only when the Settings page is opened. Only touches a folder
+  // the user explicitly picked -- never getDataRoot()'s fallback.
+  const configuredRoot = getConfiguredFilesRoot();
+  if (configuredRoot) {
+    try { ensureLauncherFolders(configuredRoot); }
+    catch (err) { console.error('Could not create launcher folders:', err); }
+  }
 
   const devPage = getDevPage();
   if (devPage) {
